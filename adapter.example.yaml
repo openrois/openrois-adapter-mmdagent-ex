@@ -1,0 +1,44 @@
+# Settings of the MMDAgent-EX adapter. Copy this file to adapter.yaml, which git
+# ignores, and change what your content needs. The values here fit the MMDAgent-EX
+# Example content (https://github.com/mmdagent-ex/example).
+#
+# OPENROIS_ADAPTER_* environment variables and flags override the four common settings
+# at the top. The sections below them belong to the connection and the components.
+
+gateway_url: ws://127.0.0.1:8765
+engine_id: mmdagent-ex
+# Where MMDAgent-EX's Plugin_Remote server listens, host:port. The content's .mdf needs
+#   Plugin_Remote_EnableServer=true
+#   Plugin_Remote_ListenPort=50001
+robot_address: 127.0.0.1:50001
+log_level: info
+
+# The model alias of the virtual avatar in the content's .fst, 0 in the Example.
+model: "0"
+
+connection:
+  retry: 3.0
+  # Seconds a start waits for MMDAgent-EX to begin a speech or a motion. A voice or a
+  # motion file the content does not have gets no answer, and the start ends with ERROR.
+  start_timeout: 10.0
+
+speech_synthesis:
+  # The voice names of the content, each with its language. The first voice of a
+  # language is its default. Open JTalk voices (Japanese) are defined in the content's
+  # .ojt file, FLite+HTS_Engine voices (English) in its .fph file.
+  voices:
+    mei_voice_normal: ja
+    mei_voice_happy: ja
+    slt_voice_normal: en
+    slt_voice_fast: en
+
+reaction:
+  # The reactions by name, each a .vmd file relative to the content's folder. The first
+  # is the default. PART (the default) moves only the bones the file has keys for, on top
+  # of the virtual avatar's idle motion. FULL moves every bone.
+  motions:
+    bow:
+      file: motions/action/ojigi.vmd
+      mode: FULL
+    smile:
+      file: gene/motion/03_smile.vmd

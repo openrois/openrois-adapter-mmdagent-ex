@@ -1,0 +1,10 @@
+OpenRoIS
+Copyright 2026 Coarobo GK and the OpenRoIS Community
+
+OpenRoIS is developed by Coarobo GK (https://coarobo.com/)
+and the OpenRoIS Community (https://openrois.org/).
+
+OpenRoIS is a trademark of Coarobo GK.
+
+This adapter drives MMDAgent-EX (https://mmdagent-ex.dev/), a separate project under
+its own license. It contains none of MMDAgent-EX's code.

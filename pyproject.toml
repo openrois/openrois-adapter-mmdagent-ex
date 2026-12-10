@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "openrois-adapter-mmdagent-ex"
-version = "0.1.0.dev1"
+version = "0.2.0.dev1"
 description = "OpenRoIS adapter for MMDAgent-EX: RoIS components for a virtual avatar"
 readme = "README.md"
 license = "Apache-2.0"
@@ -14,9 +14,9 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "openrois-interfaces>=0.1.0,<0.2",
-    "openrois-components-core>=0.1.0,<0.2",
-    "openrois-engine>=0.1.0,<0.2",
+    "openrois-interfaces>=0.2.0,<0.3",
+    "openrois-components-core>=0.2.0,<0.3",
+    "openrois-engine>=0.2.0,<0.3",
     "pydantic>=2.10",
 ]
 

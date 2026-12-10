@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from openrois.engine.config import ConfigError
 
-from openrois_adapter_mmdagent_ex import MMDAgentExConfig, build_engine, load_config
+from openrois_adapter_mmdagent_ex import MMDAgentExConfig, build_engine, cli, load_config
 from openrois_adapter_mmdagent_ex.components import (
     MMDAgentExReaction,
     MMDAgentExSpeechSynthesis,
@@ -45,6 +45,34 @@ def test_the_address_comes_from_the_flags_or_the_environment(tmp_path: Path) -> 
     assert config.host_and_port() == ("192.168.1.20", 50002)
     config = load(tmp_path, None, "--robot-address", "mmd.local:6000")
     assert config.host_and_port() == ("mmd.local", 6000)
+
+
+def test_the_token_comes_from_the_environment_and_has_no_flag(tmp_path: Path) -> None:
+    config = load(tmp_path, None, OPENROIS_ADAPTER_GATEWAY_TOKEN="secret")
+    assert config.gateway_token == "secret"
+    assert load(tmp_path).gateway_token is None
+    with pytest.raises(SystemExit):
+        load(tmp_path, None, "--gateway-token", "secret")
+
+
+def test_the_gateway_connection_carries_the_token(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    served: list[tuple[str, str | None]] = []
+
+    class Client:
+        def __init__(self, engine: object, url: str, *, token: str | None = None) -> None:
+            served.append((url, token))
+
+        def run(self) -> None:
+            pass
+
+    monkeypatch.delenv("OPENROIS_ADAPTER_GATEWAY_TOKEN", raising=False)
+    monkeypatch.setattr(cli, "WsClient", Client)
+    path = tmp_path / "adapter.yaml"
+    path.write_text("gateway_token: from-the-file\n", encoding="utf-8")
+    cli.main(["--config", str(path)])
+    assert served == [("ws://127.0.0.1:8765", "from-the-file")]
 
 
 def test_invalid_settings_are_refused(tmp_path: Path) -> None:

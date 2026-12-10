@@ -6,8 +6,8 @@ a service application makes the virtual avatar speak and react through an OpenRo
 with the standard RoIS interfaces, as it would a physical robot.
 
 > [!WARNING]
-> The adapter is in very early development (0.1.0.dev1, pre-alpha). The settings, the
-> behaviour and the API may change at any time before 0.1.0.
+> The adapter is in very early development (0.2.0.dev1, pre-alpha). The settings, the
+> behaviour and the API may change at any time before 0.2.0.
 
 [![CI](https://github.com/openrois/openrois-adapter-mmdagent-ex/actions/workflows/ci.yml/badge.svg)](https://github.com/openrois/openrois-adapter-mmdagent-ex/actions/workflows/ci.yml)
 [![OMG RoIS 2.0](https://img.shields.io/badge/OMG%20RoIS-2.0-0070C0)](https://www.omg.org/spec/RoIS/2.0)
@@ -20,7 +20,9 @@ with the standard RoIS interfaces, as it would a physical robot.
 - [MMDAgent-EX](https://mmdagent-ex.dev/docs/build/), on Windows, macOS or Linux, with a
   content such as the [Example content](https://github.com/mmdagent-ex/example).
 - Python 3.12 or later.
-- An [OpenRoIS gateway](https://pypi.org/project/openrois-gateway/).
+- An [OpenRoIS gateway](https://pypi.org/project/openrois-gateway/). The adapter runs
+  on the OpenRoIS 0.2 packages (`openrois-engine`, `openrois-components-core` and
+  `openrois-interfaces` 0.2.0 or later, before 0.3).
 
 ### Install the Adapter
 
@@ -61,6 +63,27 @@ A service application, or the
 [OpenRoIS Inspector](https://github.com/openrois/openrois/tree/main/apps/inspector),
 then reaches the virtual avatar through the gateway at `ws://127.0.0.1:8765`.
 
+### Gateway With Authentication
+
+A gateway started with an auth file accepts only the adapters that bring a token. Create
+the adapter's token on the gateway for the adapter's engine id, `mmdagent-ex` by default,
+since a token serves only the engine ids it lists:
+
+```bash
+openrois-gateway auth add mmdagent-ex --adapter --engine-id mmdagent-ex
+```
+
+The command prints the token once. Give it to the adapter in the environment:
+
+```bash
+OPENROIS_ADAPTER_GATEWAY_TOKEN=<token> openrois-adapter-mmdagent-ex --config adapter.yaml
+```
+
+With another `engine_id`, name it in `--engine-id` instead, once for each engine id the
+adapter serves. There is no flag for the token, which would show it in the process list,
+and a token in `adapter.yaml` ends up wherever the file goes. A gateway without an auth
+file, the default, needs no token.
+
 ### How It Talks to MMDAgent-EX
 
 The adapter sends [messages](https://mmdagent-ex.dev/docs/messages/) such as
@@ -99,11 +122,13 @@ The settings come from a YAML file named by `--config` or `OPENROIS_ADAPTER_CONF
 [`adapter.example.yaml`](adapter.example.yaml) holds every setting, with values that fit
 the Example content: copy it to `adapter.yaml`, which git ignores. The
 `OPENROIS_ADAPTER_*` environment variables and the flags `--gateway-url`, `--engine-id`,
-`--robot-address` and `--log-level` override the four common settings.
+`--robot-address` and `--log-level` override the four common settings. The token for a
+gateway that authenticates comes from the environment only.
 
 | Setting | Default | Meaning |
 |---------|---------|---------|
 | `gateway_url` | `ws://127.0.0.1:8765` | The gateway to connect to |
+| `gateway_token` | None | The adapter's token, for a gateway with an auth file. Set it in `OPENROIS_ADAPTER_GATEWAY_TOKEN`, with no flag, rather than in the file |
 | `engine_id` | `mmdagent-ex` | The first part of every component ref |
 | `robot_address` | `127.0.0.1:50001` | Where MMDAgent-EX's Plugin_Remote listens, `host:port` |
 | `log_level` | `info` | `debug` logs every message to and from MMDAgent-EX |
@@ -122,7 +147,7 @@ itself, see [openrois.org](https://openrois.org).
 ## Roadmap
 
 - A fix upstream for the disconnect crash of Plugin_Remote on Linux.
-- A first alpha, 0.1.0a1, on PyPI.
+- A first alpha, 0.2.0a1, on PyPI.
 - More RoIS components for a virtual avatar, such as gestures and facial expressions.
 
 ## Contributing

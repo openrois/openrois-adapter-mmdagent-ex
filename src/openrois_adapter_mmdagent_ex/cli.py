@@ -15,7 +15,8 @@ The settings come from the engine's adapter loader: the defaults of ``MMDAgentEx
 then ``adapter.yaml`` (named by ``--config`` or ``OPENROIS_ADAPTER_CONFIG``), then the
 ``OPENROIS_ADAPTER_*`` environment variables, then the flags. The environment and the
 flags set only the gateway URL, the engine id, the address of MMDAgent-EX and the log
-level. Everything else comes from the file.
+level, and the environment also sets the token for a gateway that authenticates,
+``OPENROIS_ADAPTER_GATEWAY_TOKEN``, which has no flag. Everything else comes from the file.
 """
 
 from __future__ import annotations
@@ -192,4 +193,4 @@ def main(argv: Sequence[str] | None = None) -> None:
     logging.basicConfig(
         level=config.log_level.upper(), format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
-    WsClient(build_engine(config), config.gateway_url).run()
+    WsClient(build_engine(config), config.gateway_url, token=config.gateway_token).run()

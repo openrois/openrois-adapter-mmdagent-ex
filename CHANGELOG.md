@@ -22,6 +22,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A start whose voice or motion file the content lacks ends with ERROR after
   `connection.start_timeout`.
 - `adapter.example.yaml`, with settings for the MMDAgent-EX Example content.
+- The adapter's token for a gateway that authenticates, from
+  `OPENROIS_ADAPTER_GATEWAY_TOKEN` (setting `gateway_token`, with no flag). The README
+  shows how to create it with `openrois-gateway auth add mmdagent-ex --adapter`.
+
+### Changed
+
+- The adapter, now 0.2.0.dev1, requires the OpenRoIS 0.2 packages:
+  `openrois-engine`, `openrois-components-core` and `openrois-interfaces` 0.2.0 or
+  later, before 0.3.
 
 ### Known Issues
 

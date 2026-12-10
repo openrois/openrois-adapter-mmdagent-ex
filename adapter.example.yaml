@@ -4,6 +4,10 @@
 #
 # OPENROIS_ADAPTER_* environment variables and flags override the four common settings
 # at the top. The sections below them belong to the connection and the components.
+#
+# A gateway with an auth file needs the adapter's token. Set it in the environment, in
+# OPENROIS_ADAPTER_GATEWAY_TOKEN, rather than as gateway_token here: this file may be
+# shared or copied, and the token would go with it.
 
 gateway_url: ws://127.0.0.1:8765
 engine_id: mmdagent-ex
